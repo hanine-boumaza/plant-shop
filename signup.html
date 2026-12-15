@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign up</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <main class="card">
+    <h1>Sign up</h1>
+    <p class="sub">It takes less than a minute.</p>
+    <p class="message error" id="msg" hidden></p>
+    <form id="form">
+      <label for="full_name">Full name</label>
+      <input type="text" id="full_name" required>
+      <label for="email">Email</label>
+      <input type="email" id="email" required>
+      <label for="password">Password</label>
+      <input type="password" id="password" minlength="8" required>
+      <button type="submit">Create account</button>
+    </form>
+    <p class="switch">Already registered? <a href="login.html">Log in</a></p>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script>
+    const form = document.getElementById("form");
+    const msg = document.getElementById("msg");
+    function show(text, type = "error") {
+      msg.textContent = text;
+      msg.className = "message " + type;
+      msg.hidden = false;
+    }
+    db.auth.getSession().then(({ data }) => { if (data.session) location.replace("index.html"); });
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const { data, error } = await db.auth.signUp({
+        email: form.email.value.trim(),
+        password: form.password.value,
+        options: {
+          data: { full_name: form.full_name.value.trim() },
+          emailRedirectTo: new URL("login.html", location.href).href
+        }
+      });
+      if (error) return show(error.message);
+      if (data.session) location.replace("index.html");
+      else show("Check your email to confirm your account.", "success");
+    });
+  </script>
+</body>
+
+</html>

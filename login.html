@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log in</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="card">
+    <h1>Log in</h1>
+    <p class="sub">Welcome back.</p>
+    <p class="message error" id="msg" hidden></p>
+    <form id="form">
+      <label for="email">Email</label>
+      <input type="email" id="email"  required>
+      <label for="password">Password</label>
+      <input type="password" id="password"  required>
+      <button type="submit">Log in</button>
+    </form>
+    <p class="switch">No account? <a href="signup.html">Sign up</a></p>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script>
+    const form = document.getElementById("form");
+    const msg = document.getElementById("msg");
+    function show(text, type = "error") {
+      msg.textContent = text;
+      msg.className = "message " + type;
+      msg.hidden = false;
+    }
+    db.auth.getSession().then(({ data }) => { if (data.session) location.replace("index.html"); });
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const { error } = await db.auth.signInWithPassword({
+        email: form.email.value.trim(), password: form.password.value });
+      if (error) return show(error.message);
+      location.replace("index.html");
+    });
+  </script>
+</body>
+</html>

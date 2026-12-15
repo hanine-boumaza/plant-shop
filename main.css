@@ -1,0 +1,609 @@
+/* ==========================================================
+   1. COLORS & BASICS  (change the palette here)
+   ========================================================== */
+:root {
+    --terracotta: #BA7851;
+    /* cards, top bar, search bar */
+    --sand: #C8BEA5;
+    /* buttons, upload circle */
+    --beige: #DBD1B8;
+    /* page background (behind the image) */
+    --white: #fff;
+    --ink: #1d1a16;
+    /* text and icons */
+    --forest: #3d4f3b;
+    /* focus outline */
+    --radius: 14px;
+    --shadow: 0 8px 22px rgba(60, 35, 15, .25);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    margin: 0;
+    color: var(--ink);
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    line-height: 1.4;
+    background-color: var(--beige);
+    background-image: url('sign up.jpg');
+    /* your floral picture */
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+    color: inherit;
+}
+
+button {
+    cursor: pointer;
+    border: 0;
+    background: none;
+    padding: 0;
+}
+
+.icon {
+    width: 1em;
+    height: 1em;
+    display: block;
+}
+
+/* icons that should fill their button */
+.avatar .icon,
+.close .icon,
+.arrow .icon {
+    width: 100%;
+    height: 100%;
+}
+
+:focus-visible {
+    outline: 3px solid var(--forest);
+    outline-offset: 3px;
+}
+
+
+/* ==========================================================
+   2. SCREENS  (only the one with .active is visible)
+   ========================================================== */
+.screen {
+    display: none;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding-bottom: 110px;
+    /* room for the bottom menu */
+}
+
+.screen.active {
+    display: block;
+}
+
+
+/* ==========================================================
+   3. PROFILE SCREEN
+   ========================================================== */
+#screen-profiles.active {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+
+.profile-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+.profile-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    width: 260px;
+    padding: 28px 20px 22px;
+    border-radius: var(--radius);
+    background: var(--terracotta);
+    box-shadow: var(--shadow);
+    font-size: 1.5rem;
+    transition: transform .2s;
+}
+
+.profile-card:hover {
+    transform: translateY(-4px);
+}
+
+.profile-card .icon {
+    width: 170px;
+    height: 170px;
+}
+
+
+/* ==========================================================
+   4. HOME SCREEN
+   ========================================================== */
+.topbar {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    height: 86px;
+    padding: 0 16px;
+    background: var(--terracotta);
+    box-shadow: 0 4px 14px rgba(60, 35, 15, .25);
+}
+
+.avatar {
+    width: 64px;
+    height: 64px;
+    padding: 10px;
+    border-radius: 50%;
+    background: var(--white);
+    transition: transform .2s;
+}
+
+.avatar:hover {
+    transform: scale(1.06);
+}
+
+.welcome {
+    margin: 28px 0 6px;
+    text-align: center;
+    font-family: "Italiana", Georgia, serif;
+    font-size: clamp(2.6rem, 6vw, 3.8rem);
+    font-weight: 400;
+    letter-spacing: .03em;
+    text-transform: uppercase;
+}
+
+.intro {
+    max-width: 680px;
+    margin: 0 auto 32px;
+    padding: 0 20px;
+    text-align: center;
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+/* The grid of plant cards (used on Home and Search) */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 26px;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.plant-card {
+    display: block;
+    overflow: hidden;
+    border-radius: var(--radius);
+    background: var(--white);
+    box-shadow: var(--shadow);
+    text-align: left;
+    transition: transform .2s, box-shadow .2s;
+}
+
+.plant-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 14px 28px rgba(60, 35, 15, .3);
+}
+
+.plant-card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    background: var(--sand);
+}
+
+.plant-card span {
+    display: block;
+    padding: 10px 14px 12px;
+    font-weight: 700;
+}
+
+.empty {
+    grid-column: 1 / -1;
+    text-align: center;
+    font-weight: 700;
+}
+
+
+/* "Log out" link in the top bar */
+.logout {
+    margin-right: 16px;
+    padding: 10px 20px;
+    border-radius: 999px;
+    background: var(--white);
+    color: var(--ink);
+    font-weight: 700;
+    text-decoration: none;
+    transition: background .2s;
+}
+
+.logout:hover {
+    background: var(--sand);
+}
+
+
+/* ==========================================================
+   5. VIEWER (big image with arrows)
+   ========================================================== */
+#screen-viewer.active {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    overflow: hidden;
+}
+
+.close {
+    position: fixed;
+    top: 18px;
+    left: 18px;
+    z-index: 5;
+    width: 48px;
+    height: 48px;
+    padding: 12px;
+    border-radius: 50%;
+    background: var(--sand);
+    box-shadow: var(--shadow);
+}
+
+.carousel {
+    position: relative;
+    width: min(540px, 80vw);
+}
+
+.main {
+    position: relative;
+    z-index: 2;
+    margin: 0;
+    overflow: hidden;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    background: var(--sand);
+}
+
+.main img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1.05;
+    object-fit: cover;
+}
+
+.main figcaption {
+    position: absolute;
+    inset: auto 0 0 0;
+    padding: 44px 22px 20px;
+    color: var(--white);
+    background: linear-gradient(transparent, rgba(0, 0, 0, .65));
+}
+
+.main h2 {
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+.main p {
+    margin: 2px 0 0;
+    font-size: .95rem;
+}
+
+.main .origin {
+    opacity: .85;
+    font-weight: 700;
+}
+
+/* the faded cards peeking out on the left and right */
+.side {
+    position: absolute;
+    z-index: 1;
+    top: 6%;
+    width: 100%;
+    height: 88%;
+    overflow: hidden;
+    border-radius: var(--radius);
+    background: var(--terracotta);
+}
+
+.side img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: .35;
+}
+
+.side-left {
+    left: -24%;
+}
+
+.side-right {
+    left: 24%;
+}
+
+.arrow {
+    position: absolute;
+    z-index: 3;
+    top: 50%;
+    width: 44px;
+    height: 44px;
+    padding: 8px;
+    transform: translateY(-50%);
+    border-radius: 50%;
+    color: var(--ink);
+    background: rgba(255, 255, 255, .55);
+    transition: background .2s;
+}
+
+.arrow:hover {
+    background: var(--white);
+}
+
+.arrow-left {
+    left: 8px;
+}
+
+.arrow-right {
+    right: 8px;
+}
+
+
+/* ==========================================================
+   6. SEARCH SCREEN
+   ========================================================== */
+.search-wrap {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 14px 0 0;
+}
+
+.search-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: min(580px, calc(100% - 32px));
+    height: 64px;
+    margin: 0 auto 22px;
+    padding: 0 18px;
+    border-radius: 12px;
+    background: var(--terracotta);
+    box-shadow: var(--shadow);
+}
+
+.search-bar input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    font-size: 1.1rem;
+}
+
+.search-bar input::placeholder {
+    color: rgba(29, 26, 22, .65);
+}
+
+.search-bar .icon {
+    width: 36px;
+    height: 36px;
+}
+
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+    margin-bottom: 30px;
+    padding: 0 16px;
+}
+
+.chip {
+    min-width: 130px;
+    padding: 14px 20px;
+    border-radius: 12px;
+    background: var(--white);
+    font-weight: 700;
+    transition: background .2s, transform .2s;
+}
+
+.chip:hover {
+    transform: translateY(-2px);
+}
+
+.chip.active {
+    background: var(--terracotta);
+}
+
+
+/* ==========================================================
+   7. ADD-A-PLANT SCREEN
+   ========================================================== */
+#screen-add.active {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 28px 16px 110px;
+}
+
+.add-card {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 16px 22px;
+    width: 100%;
+    max-width: 500px;
+    padding: 20px;
+    border-radius: var(--radius);
+    background: var(--terracotta);
+    box-shadow: var(--shadow);
+}
+
+.upload {
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    width: 210px;
+    height: 210px;
+    border-radius: 50%;
+    background: var(--sand);
+    cursor: pointer;
+    transition: transform .2s;
+}
+
+.upload:hover {
+    transform: scale(1.03);
+}
+
+.upload .icon {
+    width: 130px;
+    height: 130px;
+}
+
+.upload img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.fields {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.fields label {
+    margin: 6px 0 4px 4px;
+}
+
+.fields input,
+.fields select,
+.desc {
+    width: 100%;
+    border: 0;
+    border-radius: 12px;
+    background: var(--white);
+    padding: 12px 14px;
+}
+
+.desc {
+    grid-column: 1 / -1;
+    height: 190px;
+    resize: vertical;
+}
+
+.actions {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: flex-end;
+    gap: 16px;
+}
+
+.btn {
+    min-width: 150px;
+    padding: 14px 24px;
+    border-radius: 10px;
+    background: var(--sand);
+    font-size: 1.4rem;
+    transition: background .2s, transform .1s;
+}
+
+.btn:hover {
+    background: #d8cfb9;
+}
+
+.btn:active {
+    transform: scale(.97);
+}
+
+
+/* ==========================================================
+   8. BOTTOM MENU + TOAST MESSAGE
+   ========================================================== */
+.bottom-nav {
+    position: fixed;
+    left: 50%;
+    bottom: 14px;
+    z-index: 10;
+    display: flex;
+    gap: 34px;
+    padding: 8px 26px;
+    transform: translateX(-50%);
+    border-radius: 40px;
+    background: rgba(219, 209, 184, .85);
+    backdrop-filter: blur(6px);
+    box-shadow: var(--shadow);
+}
+
+.bottom-nav button {
+    width: 46px;
+    height: 46px;
+    padding: 4px;
+    transition: transform .2s;
+}
+
+.bottom-nav button:hover {
+    transform: scale(1.15);
+}
+
+.bottom-nav .icon {
+    width: 100%;
+    height: 100%;
+}
+
+.toast {
+    position: fixed;
+    left: 50%;
+    bottom: 100px;
+    z-index: 20;
+    padding: 12px 22px;
+    border-radius: 30px;
+    color: var(--white);
+    background: var(--ink);
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, 12px);
+    transition: opacity .3s, transform .3s;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+
+/* ==========================================================
+   9. SMALL SCREENS
+   ========================================================== */
+@media (max-width: 520px) {
+    .add-card {
+        grid-template-columns: 1fr;
+    }
+
+    .upload {
+        margin: 0 auto;
+    }
+
+    .btn {
+        min-width: 0;
+        flex: 1;
+    }
+
+    .profile-card .icon {
+        width: 130px;
+        height: 130px;
+    }
+}

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Plant Shop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Italiana&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="main.css">
+</head>
+
+<body>
+
+  <!-- Icons: drawn once here, reused everywhere with <use href="#i-name"> -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-user" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" stroke-width="1.4" />
+      <circle cx="12" cy="9.5" r="3.6" fill="currentColor" />
+      <path d="M5 19c1.5-3 4-4.5 7-4.5s5.5 1.5 7 4.5a10 10 0 0 1-14 0Z" fill="currentColor" />
+    </symbol>
+    <symbol id="i-home" viewBox="0 0 24 24">
+      <path d="M2.5 11.5 12 3l9.5 8.5M5.5 10v10.5h13V10M10 20.5v-6h4v6" fill="none" stroke="currentColor"
+        stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+    </symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24">
+      <path d="M12 3v18M3 12h18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+    </symbol>
+    <symbol id="i-search" viewBox="0 0 24 24">
+      <circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2" />
+      <path d="m15 15 6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+    </symbol>
+    <symbol id="i-left" viewBox="0 0 24 24">
+      <path d="M15 4 7 12l8 8" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"
+        stroke-linejoin="round" />
+    </symbol>
+    <symbol id="i-right" viewBox="0 0 24 24">
+      <path d="m9 4 8 8-8 8" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"
+        stroke-linejoin="round" />
+    </symbol>
+    <symbol id="i-close" viewBox="0 0 24 24">
+      <path d="M5 5l14 14M19 5 5 19" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+    </symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24">
+      <rect x="3" y="7" width="13" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2" />
+      <path d="M8 7V6a3 3 0 0 1 3-3h7a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3h-1M9.5 11v6M6.5 14h6" fill="none"
+        stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+    </symbol>
+  </svg>
+
+
+  <!-- SCREEN 1: choose a profile -->
+  <section class="screen" id="screen-profiles">
+    <div class="profile-row">
+      <button class="profile-card" data-go="home">
+        <svg class="icon">
+          <use href="#i-user" />
+        </svg>
+        <span>profile</span>
+      </button>
+      <button class="profile-card" data-go="home">
+        <svg class="icon">
+          <use href="#i-user" />
+        </svg>
+        <span>professional profile</span>
+      </button>
+    </div>
+  </section>
+
+
+  <!-- SCREEN 2: home -->
+  <section class="screen" id="screen-home">
+    <header class="topbar">
+      <a class="logout" id="logout" href="#">Log out</a>
+      <button class="avatar" data-go="profiles" aria-label="Switch profile">
+        <svg class="icon">
+          <use href="#i-user" />
+        </svg>
+      </button>
+    </header>
+
+    <h1 class="welcome"><span id="welcome">Welcome</span></h1>
+    <p class="intro">Find a plant that feels at home with you. Simple, beautiful greenery for every corner and every
+      kind of plant lover.</p>
+
+    <div class="grid" id="home-grid"></div>
+  </section>
+
+
+  <!-- SCREEN 3: plant viewer (carousel) -->
+  <section class="screen" id="screen-viewer">
+    <button class="close" data-go="home" aria-label="Close">
+      <svg class="icon">
+        <use href="#i-close" />
+      </svg>
+    </button>
+
+    <div class="carousel">
+      <div class="side side-left" id="viewer-prev"></div>
+      <div class="side side-right" id="viewer-next"></div>
+
+      <figure class="main" id="viewer-main"></figure>
+
+      <button class="arrow arrow-left" id="btn-prev" aria-label="Previous plant">
+        <svg class="icon">
+          <use href="#i-left" />
+        </svg>
+      </button>
+      <button class="arrow arrow-right" id="btn-next" aria-label="Next plant">
+        <svg class="icon">
+          <use href="#i-right" />
+        </svg>
+      </button>
+    </div>
+  </section>
+
+
+  <!-- SCREEN 4: search -->
+  <section class="screen" id="screen-search">
+    <div class="search-wrap">
+      <div class="search-bar">
+        <input type="search" id="search-input" placeholder="Search by name or origin…" aria-label="Search plants">
+        <svg class="icon">
+          <use href="#i-search" />
+        </svg>
+      </div>
+
+      <div class="chips" id="chips"></div>
+
+      <div class="grid" id="search-grid"></div>
+    </div>
+  </section>
+
+
+  <!-- SCREEN 5: add a plant -->
+  <section class="screen" id="screen-add">
+    <form class="add-card" id="add-form">
+
+      <label class="upload" for="plant-photo" title="Add a photo">
+        <img id="upload-preview" alt="Preview of your plant photo" hidden>
+        <svg class="icon" id="upload-icon">
+          <use href="#i-upload" />
+        </svg>
+      </label>
+      <input type="file" id="plant-photo" accept="image/*" hidden>
+
+      <div class="fields">
+        <label for="plant-name">plant name</label>
+        <input type="text" id="plant-name" required>
+
+        <label for="plant-origin">plant origin</label>
+        <input type="text" id="plant-origin">
+
+        <label for="plant-type">plant type</label>
+        <select id="plant-type"></select>
+      </div>
+
+      <textarea id="plant-desc" class="desc" placeholder="description:" aria-label="Description"></textarea>
+
+      <div class="actions">
+        <button type="reset" class="btn">remove</button>
+        <button type="submit" class="btn">add</button>
+      </div>
+    </form>
+  </section>
+
+
+  <!-- Bottom menu (hidden on the profile and viewer screens) -->
+  <nav class="bottom-nav" id="bottom-nav" hidden>
+    <button data-go="home" aria-label="Home"><svg class="icon">
+        <use href="#i-home" />
+      </svg></button>
+    <button data-go="add" aria-label="Add a plant"><svg class="icon">
+        <use href="#i-plus" />
+      </svg></button>
+    <button data-go="search" aria-label="Search"><svg class="icon">
+        <use href="#i-search" />
+      </svg></button>
+  </nav>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+
+</html>
